@@ -110,7 +110,7 @@ function ProductCard({ product, addToCart }) {
               >
                 <option value="">Select age group</option>
 
-                {["Toddler", "Child", "Teenager", "Young Adult", "Senior"].map((group) => (
+                {["Toddler", "Child", "Teenager", "Young Adult", "Adult", "Senior"].map((group) => (
                   <option key={group} value={group}>
                     {group}
                   </option>
@@ -510,7 +510,7 @@ function App() {
                         <summary>Can I personalize my mystery box?</summary>
                         <p>
                           Yes! For an additional $10, select the recipient's
-                          gender and age group: Toddler, Child, Teenager, Young Adult, or Senior.
+                          gender and age group: Toddler, Child, Teenager, Young Adult, Adult, or Senior.
                         </p>
                       </details>
 
