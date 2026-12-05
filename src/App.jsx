@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import "./App.css";
-import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
+import { HashRouter, Routes, Route, NavLink, Link, useLocation } from "react-router-dom";
 import ExclusiveVault from "./ExclusiveVault";
 
 const products = [
@@ -318,6 +318,24 @@ function ContestCountdown() {
   );
 }
 
+// Hash routing keeps direct links and refreshes working on static hosting.
+function PageScroll() {
+  const { pathname, hash, key } = useLocation();
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      if (hash) {
+        document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname, hash, key]);
+
+  return null;
+}
+
 function App() {
   const [cart, setCart] = useState(() => {
     try {
@@ -357,7 +375,8 @@ function App() {
   }
 
   return (
-    <BrowserRouter>
+    <HashRouter>
+      <PageScroll />
       <div className="site">
         <VaultFlashlight />
         <div className="announcement">
@@ -365,30 +384,30 @@ function App() {
         </div>
 
         <header className="header">
-          <a className="logo" href="/#home">
+          <Link className="logo" to="/#home">
             <span className="logo-icon">◈</span>
             <span>
               MYSTERY BOX
               <strong>VAULT</strong>
             </span>
-          </a>
+          </Link>
 
           <nav className="navigation" aria-label="Main navigation">
-            <a href="/#home">Home</a>
-            <a href="/#shop">Shop</a>
+            <Link to="/#home">Home</Link>
+            <Link to="/#shop">Shop</Link>
 
             <NavLink to="/exclusive-vault" className="exclusive-nav" end>
               Exclusive Vault
             </NavLink>
 
-            <a href="/#how-it-works">How It Works</a>
-            <a href="/#contest">Monthly Contest</a>
-            <a href="/#faq">FAQ</a>
+            <Link to="/#how-it-works">How It Works</Link>
+            <Link to="/#contest">Monthly Contest</Link>
+            <Link to="/#faq">FAQ</Link>
           </nav>
 
-          <a className="cart-button" href="/#cart">
+          <Link className="cart-button" to="/#cart">
             Cart ({cart.length})
-          </a>
+          </Link>
         </header>
 
         <main>
@@ -412,9 +431,9 @@ function App() {
                         original purchase price.
                       </p>
 
-                      <a href="#shop" className="gold-button">
+                      <Link to="/#shop" className="gold-button">
                         Unlock Your Vault
-                      </a>
+                      </Link>
 
                       <div className="hero-benefits">
                         <span>✓ Guaranteed 2X Retail Value</span>
@@ -568,9 +587,9 @@ function App() {
                         <div className="empty-state">
                           <h3>Your vault is empty.</h3>
                           <p>Discover your next surprise.</p>
-                          <a className="gold-button" href="#shop">
+                          <Link className="gold-button" to="/#shop">
                             Shop Mystery Boxes
-                          </a>
+                          </Link>
                         </div>
                       ) : (
                         <>
@@ -713,10 +732,10 @@ function App() {
           </div>
 
           <div className="footer-links">
-            <a href="/#shop">Shop</a>
-            <a href="/exclusive-vault">Exclusive Vault</a>
-            <a href="/#contest">Contest</a>
-            <a href="/#faq">FAQ & Returns Policy</a>
+            <Link to="/#shop">Shop</Link>
+            <Link to="/exclusive-vault">Exclusive Vault</Link>
+            <Link to="/#contest">Contest</Link>
+            <Link to="/#faq">FAQ & Returns Policy</Link>
           </div>
 
           <p className="footer-hashtag">#UnlockTheVault</p>
@@ -740,7 +759,7 @@ function App() {
           </div>
         )}
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
