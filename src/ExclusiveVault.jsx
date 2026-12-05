@@ -2,10 +2,10 @@
 import { useState, useEffect, useRef } from 'react'
 
 const vaults = [
-  { name: 'Gold Vault', price: 100 },
-  { name: 'Platinum Vault', price: 250 },
-  { name: 'Diamond Vault', price: 500 },
-  { name: 'Obsidian Vault', price: 1000 },
+  { name: 'Marble Vault', price: 100, image: 'vault-marble.webp' },
+  { name: 'Gold Vault', price: 250, image: 'vault-gold.webp' },
+  { name: 'Diamond Vault', price: 500, image: 'vault-diamond.webp' },
+  { name: 'Royal Vault', price: 1000, image: 'vault-royal.webp' },
 ]
 
 export default function ExclusiveVault() {
@@ -51,7 +51,18 @@ export default function ExclusiveVault() {
                 : ''
             }`}
           >
-            <span className="exclusive-gem">◇</span>
+            <div className="exclusive-media">
+              <span className="exclusive-gem" aria-hidden="true">◇</span>
+              <img
+                className="exclusive-photo"
+                src={`${import.meta.env.BASE_URL}images/${vault.image}`}
+                alt={`${vault.name} illustrative packaging concept`}
+                width={1200}
+                height={800}
+                loading="lazy"
+                onError={(event) => { event.currentTarget.hidden = true }}
+              />
+            </div>
 
             <h2>{vault.name}</h2>
 
@@ -89,6 +100,10 @@ export default function ExclusiveVault() {
           </article>
         ))}
       </div>
+
+      <p className="exclusive-image-note">
+        Images are illustrative packaging concepts. Actual packaging and mystery contents may vary.
+      </p>
 
       {selectedVault && (
         <form
