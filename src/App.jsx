@@ -9,7 +9,6 @@ const products = [
     id: "standard",
     name: "Standard Mystery Box",
     price: 25,
-    value: 40,
     description: "A vault of surprises packed with incredible value.",
     size: "standard",
   },
@@ -17,7 +16,6 @@ const products = [
     id: "premium",
     name: "Premium Mystery Box",
     price: 60,
-    value: 80,
     description: "Bigger surprises. Greater value. The ultimate mystery.",
     size: "premium",
   },
@@ -192,8 +190,6 @@ function ProductCard({ product, addToCart }) {
 
   return (
     <article className="product-card">
-      <div className="value-tag">${product.value}+ RETAIL VALUE</div>
-
       <div className="product-media">
         <MysteryBox size={product.size} />
         <img
@@ -213,15 +209,10 @@ function ProductCard({ product, addToCart }) {
 
         <div className="product-price">${product.price}</div>
 
-        <div className="retail-value">
-          ${product.value}+ Guaranteed Retail Value
-        </div>
-
         <form onSubmit={handleSubmit}>
           <ChaosMode
             enabled={totalMystery}
             price={product.price}
-            value={product.value}
             name={product.name}
             onChange={(enabled) => {
               setTotalMystery(enabled);
@@ -364,10 +355,12 @@ function App() {
       return Array.isArray(saved)
         ? saved.map((item) => {
             const product = products.find((entry) => entry.id === item.id);
+            const updated = { ...item };
+            delete updated.value;
             return product
-              ? { ...item, price: product.price, value: product.value,
+              ? { ...updated, price: product.price,
                   total: product.price + (item.personalized ? 10 : 0) }
-              : item;
+              : updated;
           })
         : [];
     } catch {
@@ -409,7 +402,7 @@ function App() {
       <div className="site">
         <VaultFlashlight />
         <div className="announcement">
-          GUARANTEED RETAIL VALUE. EVERY BOX. EVERY TIME.
+          UNLOCK THE MYSTERY. DISCOVER THE SURPRISE.
         </div>
 
         <header className="header">
@@ -455,9 +448,8 @@ function App() {
                       </h1>
 
                       <p>
-                        Unpredictable surprises. Unbeatable value. Every mystery
-                        box contains merchandise worth more than its
-                        original purchase price.
+                        Unpredictable surprises. Discover a mystery assortment
+                        of merchandise in every box. Products and quantities vary.
                       </p>
 
                       <Link to="/#shop" className="gold-button">
@@ -465,7 +457,7 @@ function App() {
                       </Link>
 
                       <div className="hero-benefits">
-                        <span>✓ Guaranteed Retail Value</span>
+                        <span>✓ Mystery Assortments</span>
                         <span>✓ Optional Personalization</span>
                         <span>✓ Monthly Giveaways</span>
                       </div>
@@ -524,7 +516,7 @@ function App() {
                         <h3>Unlock the Surprise</h3>
                         <p>
                           Receive your mystery box, discover what's inside, and
-                          enjoy more retail value than the price of your box.
+                          enjoy the surprise.
                         </p>
                       </article>
                     </div>
@@ -638,8 +630,6 @@ function App() {
                                       : "Standard assortment"}
                                 </p>
 
-                                <small>${item.value}+ retail value</small>
-
                                 <button
                                   className="remove-button"
                                   onClick={() => removeFromCart(item.cartId)}
@@ -697,17 +687,6 @@ function App() {
                         <p>
                           The contents are a surprise! Each box contains an
                           assortment of merchandise.
-                        </p>
-                      </details>
-
-                      <details>
-                        <summary>Is the retail value guaranteed?</summary>
-                        <p>
-                          Yes. The $25 box contains at least $40 in retail
-                          merchandise value, and the $60 box contains at least
-                          $80 in retail merchandise value. Gold and Diamond
-                          guarantee at least $200 and $500 respectively.
-                          Any paid personalization fees are separate.
                         </p>
                       </details>
 
