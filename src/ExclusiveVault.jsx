@@ -114,15 +114,15 @@ export default function ExclusiveVault() {
           </select>
 
           <label htmlFor="exclusive-age">
-            Recipient's Age
+            Recipient's Age Group
           </label>
 
           <select id="exclusive-age" name="age">
             <option value="">No preference</option>
 
-            {Array.from({ length: 100 }, (_, i) => (
-              <option key={i + 1} value={i + 1}>
-                {i + 1} {i === 0 ? 'year' : 'years'} old
+            {['Child', 'Teenager', 'Young Adult', 'Senior'].map((group) => (
+              <option key={group} value={group}>
+                {group}
               </option>
             ))}
           </select>
