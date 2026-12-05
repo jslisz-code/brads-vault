@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 import ExclusiveVault from "./ExclusiveVault";
@@ -35,6 +35,93 @@ const cashParticles = [
   { x: 94, y: -61, spin: -35, delay: 20, coin: false },
   { x: 53, y: -55, spin: 80, delay: 48, coin: true },
 ];
+
+// Inspired by the two-layer cursor flashlight on Jen's Cottage.
+function VaultFlashlight() {
+  const lightRef = useRef(null);
+
+  useEffect(() => {
+    const light = lightRef.current;
+    if (!light) return;
+
+    const preference = window.matchMedia(
+      "(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let frame = 0;
+    let visible = false;
+
+    function position() {
+      light.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+    }
+
+    function animate() {
+      frame = 0;
+      currentX += (targetX - currentX) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+
+      if (Math.hypot(targetX - currentX, targetY - currentY) < 0.5) {
+        currentX = targetX;
+        currentY = targetY;
+        position();
+        return;
+      }
+
+      position();
+      frame = window.requestAnimationFrame(animate);
+    }
+
+    function hide() {
+      visible = false;
+      light.style.opacity = "0";
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+    }
+
+    function move(event) {
+      if (!preference.matches || event.pointerType !== "mouse") return;
+
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!visible) {
+        currentX = targetX;
+        currentY = targetY;
+        position();
+        light.style.opacity = "1";
+        visible = true;
+      }
+      if (!frame) frame = window.requestAnimationFrame(animate);
+    }
+
+    function onPreferenceChange() {
+      if (!preference.matches) hide();
+    }
+
+    window.addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", hide);
+    window.addEventListener("blur", hide);
+    preference.addEventListener("change", onPreferenceChange);
+
+    return () => {
+      hide();
+      window.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", hide);
+      window.removeEventListener("blur", hide);
+      preference.removeEventListener("change", onPreferenceChange);
+    };
+  }, []);
+
+  return (
+    <div className="vault-flashlight" ref={lightRef} aria-hidden="true">
+      <span className="vault-flashlight-halo" />
+      <span className="vault-flashlight-core" />
+      <span className="vault-flashlight-ring" />
+    </div>
+  );
+}
 
 function CashBurst() {
   return (
@@ -261,6 +348,7 @@ function App() {
   return (
     <BrowserRouter>
       <div className="site">
+        <VaultFlashlight />
         <div className="announcement">
           DOUBLE THE RETAIL VALUE. EVERY BOX. EVERY TIME.
         </div>
