@@ -230,7 +230,7 @@ function ProductCard({ product, addToCart }) {
                 }
               }}
             />
-            <span>Completely Random</span>
+            <span>Thee Most Randomest!!</span>
             <strong>FREE</strong>
           </label>
 
@@ -246,6 +246,10 @@ function ProductCard({ product, addToCart }) {
             <span>Personalize your box</span>
             <strong>+$10</strong>
           </label>
+
+          {totalMystery && (
+            <p className="muted">No preferences. Pure chaos.</p>
+          )}
 
           {personalized && (
             <div className="personalization">
@@ -627,7 +631,7 @@ function App() {
                                   {item.personalized
                                     ? `Personalized · ${item.gender} · ${item.age}`
                                     : item.totalMystery
-                                      ? "Completely Random"
+                                      ? "Thee Most Randomest!!"
                                       : "Standard assortment"}
                                 </p>
 
