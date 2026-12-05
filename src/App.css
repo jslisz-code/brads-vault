@@ -292,7 +292,7 @@
 .product-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: 30px;
   max-width: 1050px;
   margin: auto;
@@ -300,6 +300,8 @@
 
 .product-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
@@ -327,7 +329,14 @@
 }
 
 .product-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 28px;
+}
+
+.product-content form {
+  margin-top: auto;
 }
 
 .product-content h3 {
@@ -339,6 +348,7 @@
   color: var(--muted);
   font-size: 14px;
   line-height: 1.7;
+  min-height: 3.4em;
 }
 
 .product-price {
