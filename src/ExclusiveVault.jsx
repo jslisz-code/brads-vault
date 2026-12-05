@@ -125,8 +125,8 @@ export default function ExclusiveVault() {
               { group: 'Child', ages: '5-12' },
               { group: 'Teenager', ages: '13-19' },
               { group: 'Young Adult', ages: '20-29' },
-              { group: 'Adult', ages: '30-64' },
-              { group: 'Senior', ages: '65-100' },
+              { group: 'Adult', ages: '30-59' },
+              { group: 'Senior', ages: '60+' },
             ].map(({ group, ages }) => (
               <option key={group} value={group}>
                 Ages {ages}: {group}
