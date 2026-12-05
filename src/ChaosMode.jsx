@@ -1,4 +1,4 @@
-export default function ChaosMode({ enabled, onChange, price, value, name }) {
+export default function ChaosMode({ enabled, onChange, price, name }) {
   return (
     <div className="chaos-mode">
       <button
@@ -15,7 +15,7 @@ export default function ChaosMode({ enabled, onChange, price, value, name }) {
       <p>
         {enabled
           ? "Chaos unlocked. Whoever packs this has some explaining to do."
-          : `Request an extra-random mix. Still $${price} with $${value}+ in retail value.`}
+          : `Request an extra-random mix. Still $${price}.`}
       </p>
     </div>
   );
