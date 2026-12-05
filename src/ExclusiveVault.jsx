@@ -2,10 +2,8 @@
 import { useState, useEffect, useRef } from 'react'
 
 const vaults = [
-  { name: 'Marble Vault', price: 100, image: 'vault-marble.webp' },
-  { name: 'Gold Vault', price: 250, image: 'vault-gold.webp' },
-  { name: 'Diamond Vault', price: 500, image: 'vault-diamond.webp' },
-  { name: 'Royal Vault', price: 1000, image: 'vault-royal.webp' },
+  { name: 'Gold Vault', price: 100, image: 'vault-gold.webp' },
+  { name: 'Diamond Vault', price: 250, image: 'vault-diamond.webp' },
 ]
 
 export default function ExclusiveVault() {
