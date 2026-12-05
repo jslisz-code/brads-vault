@@ -120,7 +120,7 @@ export default function ExclusiveVault() {
           <select id="exclusive-age" name="age">
             <option value="">No preference</option>
 
-            {['Child', 'Teenager', 'Young Adult', 'Senior'].map((group) => (
+            {['Toddler', 'Child', 'Teenager', 'Young Adult', 'Senior'].map((group) => (
               <option key={group} value={group}>
                 {group}
               </option>
