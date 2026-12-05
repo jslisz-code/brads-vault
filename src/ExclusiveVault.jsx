@@ -125,12 +125,12 @@ export default function ExclusiveVault() {
               checked={totalMystery}
               onChange={(event) => setTotalMystery(event.target.checked)}
             />
-            <span>Completely Random</span>
+            <span>Thee Most Randomest!!</span>
             <strong>FREE</strong>
           </label>
 
           {totalMystery ? (
-            <p className="muted">No age, gender or theme preferences. Let the Vault surprise you with a completely random assortment.</p>
+            <p className="muted">No preferences. Pure chaos.</p>
           ) : (
             <>
           <label htmlFor="exclusive-gender">
@@ -230,7 +230,7 @@ export default function ExclusiveVault() {
             {totalMystery ? (
               <div>
                 <span>Assortment</span>
-                <strong>Completely Random</strong>
+                <strong>Thee Most Randomest!!</strong>
               </div>
             ) : (
               <>
