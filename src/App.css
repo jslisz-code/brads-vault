@@ -91,7 +91,9 @@
   min-height: 650px;
   padding: 80px 8%;
   background:
-    radial-gradient(ellipse at 80% 50%, #d4af3714, transparent 50%),
+    linear-gradient(0deg, #101010 0%, rgba(16, 16, 16, 0.72) 12%, rgba(16, 16, 16, 0.08) 43%, transparent 100%),
+    linear-gradient(90deg, rgba(9, 9, 9, 0.72) 0%, rgba(9, 9, 9, 0.47) 46%, rgba(9, 9, 9, 0.27) 100%),
+    url("/images/vault-bg.webp") center center / cover no-repeat,
     linear-gradient(135deg, #101010, #191919);
   border-bottom: 1px solid var(--border);
 }
@@ -812,6 +814,10 @@ input[type="checkbox"] {
     grid-template-columns: 1fr;
     text-align: center;
     padding: 60px 6% 25px;
+    background:
+      linear-gradient(0deg, #101010, rgba(9, 9, 9, 0.50) 25%, rgba(9, 9, 9, 0.66) 100%),
+      url("/images/vault-bg.webp") center center / cover no-repeat,
+      linear-gradient(135deg, #101010, #191919);
   }
 
   .hero h1 {
