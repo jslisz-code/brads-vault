@@ -1,5 +1,6 @@
 
 import { useState, useEffect, useRef } from 'react'
+import ChaosMode from './ChaosMode'
 
 const vaults = [
   { name: 'Gold Vault', price: 100, image: 'vault-gold.webp' },
@@ -8,7 +9,12 @@ const vaults = [
 
 export default function ExclusiveVault() {
   const [selectedVault, setSelectedVault] = useState(null)
-  const [totalMystery, setTotalMystery] = useState(false)
+  const [chaosChoices, setChaosChoices] = useState({})
+  const totalMystery = Boolean(chaosChoices[selectedVault?.price])
+
+  function setVaultChaos(price, enabled) {
+    setChaosChoices(previous => ({ ...previous, [price]: enabled }))
+  }
   const inquiryFormRef = useRef(null)
 
   function scrollToInquiry() {
@@ -81,6 +87,14 @@ export default function ExclusiveVault() {
               <li>✓ Custom Theme Requests</li>
             </ul>
 
+            <ChaosMode
+              enabled={Boolean(chaosChoices[vault.price])}
+              price={vault.price}
+              value={vault.price * 2}
+              name={vault.name}
+              onChange={(enabled) => setVaultChaos(vault.price, enabled)}
+            />
+
             <button
               type="button"
               className="gold-button full-width"
@@ -117,21 +131,16 @@ export default function ExclusiveVault() {
             ${selectedVault.price.toLocaleString()}
           </p>
 
-          <label className="customize-option">
-            <input
-              type="checkbox"
-              name="totalMystery"
-              value="yes"
-              checked={totalMystery}
-              onChange={(event) => setTotalMystery(event.target.checked)}
-            />
-            <span>Thee Most Randomest!!</span>
-            <strong>FREE</strong>
-          </label>
+          <ChaosMode
+            enabled={totalMystery}
+            price={selectedVault.price}
+            value={selectedVault.price * 2}
+            name={selectedVault.name}
+            onChange={(enabled) => setVaultChaos(selectedVault.price, enabled)}
+          />
+          <input type="hidden" name="totalMystery" value={totalMystery ? "yes" : "no"} />
 
-          {totalMystery ? (
-            <p className="muted">No preferences. Pure chaos.</p>
-          ) : (
+          {totalMystery ? null : (
             <>
           <label htmlFor="exclusive-gender">
             Recipient's Gender
@@ -230,7 +239,7 @@ export default function ExclusiveVault() {
             {totalMystery ? (
               <div>
                 <span>Assortment</span>
-                <strong>Thee Most Randomest!!</strong>
+                <strong>Chaos Mode</strong>
               </div>
             ) : (
               <>
