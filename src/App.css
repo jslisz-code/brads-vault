@@ -1242,3 +1242,67 @@ input[type="checkbox"] {
     display: none;
   }
 }
+
+
+/* VAULT FLASHLIGHT: CURSOR-FOLLOWING AMBIENT LIGHT */
+
+.vault-flashlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  mix-blend-mode: screen;
+}
+
+.vault-flashlight > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.vault-flashlight-halo {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.17),
+    rgba(212, 175, 55, 0.09) 34%,
+    rgba(163, 126, 35, 0.035) 54%,
+    transparent 72%
+  );
+  filter: blur(9px);
+}
+
+.vault-flashlight-core {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 236, 178, 0.12),
+    rgba(230, 190, 94, 0.065) 38%,
+    rgba(212, 175, 55, 0.025) 58%,
+    transparent 74%
+  );
+  filter: blur(2px);
+}
+
+.vault-flashlight-ring {
+  width: 94px;
+  height: 94px;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  box-shadow: 0 0 0 14px rgba(212, 175, 55, 0.018);
+}
+
+@media (prefers-reduced-motion: reduce), (any-hover: none), (any-pointer: none) {
+  .vault-flashlight {
+    display: none;
+  }
+}
