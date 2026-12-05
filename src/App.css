@@ -332,20 +332,6 @@
   border-color: var(--gold);
 }
 
-.value-tag {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  color: var(--gold);
-  background: #101010;
-  border: 1px solid var(--gold);
-  border-radius: 4px;
-  padding: 7px 12px;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  z-index: 2;
-}
 
 .product-media {
   position: relative;
@@ -404,13 +390,9 @@
   font-size: 48px;
   font-weight: 800;
   margin-top: 20px;
-}
-
-.retail-value {
-  font-size: 14px;
-  color: var(--platinum);
   margin-bottom: 25px;
 }
+
 
 .customize-option {
   display: flex;
@@ -1124,11 +1106,6 @@ input[type="checkbox"] {
   margin: 20px 0 10px;
 }
 
-.exclusive-value {
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--platinum);
-}
 
 .exclusive-benefits {
   list-style: none;
@@ -1210,17 +1187,7 @@ input[type="checkbox"] {
   color: var(--gold);
 }
 
-.exclusive-summary .exclusive-guarantee {
-  background: #d4af3710;
-  border: 1px solid var(--gold);
-  border-radius: 6px;
-  padding: 20px;
-  margin-top: 15px;
-}
 
-.exclusive-guarantee strong {
-  font-size: 28px;
-}
 
 .exclusive-form > small {
   text-align: center;
