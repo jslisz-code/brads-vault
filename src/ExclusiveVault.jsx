@@ -22,12 +22,12 @@ export default function ExclusiveVault() {
   }, [selectedVault])
 
   return (
-    <section className="exclusive-page">
+    <section className="exclusive-page" id="exclusive-vault">
 
       <div className="exclusive-heading">
         <span className="eyebrow">BEYOND THE ORDINARY</span>
 
-        <h1>The Exclusive Vault</h1>
+        <h2>The Exclusive Vault</h2>
 
         <p>Greater mysteries. Extraordinary value.</p>
 
@@ -62,7 +62,7 @@ export default function ExclusiveVault() {
               />
             </div>
 
-            <h2>{vault.name}</h2>
+            <h3>{vault.name}</h3>
 
             <div className="exclusive-price">
               ${vault.price.toLocaleString()}
