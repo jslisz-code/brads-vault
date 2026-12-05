@@ -2,13 +2,14 @@ import { useState, useEffect, useRef } from "react";
 import "./App.css";
 import { HashRouter, Routes, Route, Navigate, Link, useLocation } from "react-router-dom";
 import ExclusiveVault from "./ExclusiveVault";
+import ChaosMode from "./ChaosMode";
 
 const products = [
   {
     id: "standard",
     name: "Standard Mystery Box",
     price: 25,
-    value: 50,
+    value: 40,
     description: "A vault of surprises packed with incredible value.",
     size: "standard",
   },
@@ -16,7 +17,7 @@ const products = [
     id: "premium",
     name: "Premium Mystery Box",
     price: 60,
-    value: 120,
+    value: 80,
     description: "Bigger surprises. Greater value. The ultimate mystery.",
     size: "premium",
   },
@@ -191,7 +192,7 @@ function ProductCard({ product, addToCart }) {
 
   return (
     <article className="product-card">
-      <div className="value-tag">2X RETAIL VALUE</div>
+      <div className="value-tag">${product.value}+ RETAIL VALUE</div>
 
       <div className="product-media">
         <MysteryBox size={product.size} />
@@ -217,22 +218,20 @@ function ProductCard({ product, addToCart }) {
         </div>
 
         <form onSubmit={handleSubmit}>
-          <label className="customize-option">
-            <input
-              type="checkbox"
-              checked={totalMystery}
-              onChange={(event) => {
-                setTotalMystery(event.target.checked);
-                if (event.target.checked) {
-                  setPersonalized(false);
-                  setGender("");
-                  setAge("");
-                }
-              }}
-            />
-            <span>Thee Most Randomest!!</span>
-            <strong>FREE</strong>
-          </label>
+          <ChaosMode
+            enabled={totalMystery}
+            price={product.price}
+            value={product.value}
+            name={product.name}
+            onChange={(enabled) => {
+              setTotalMystery(enabled);
+              if (enabled) {
+                setPersonalized(false);
+                setGender("");
+                setAge("");
+              }
+            }}
+          />
 
           <label className="customize-option">
             <input
@@ -246,10 +245,6 @@ function ProductCard({ product, addToCart }) {
             <span>Personalize your box</span>
             <strong>+$10</strong>
           </label>
-
-          {totalMystery && (
-            <p className="muted">No preferences. Pure chaos.</p>
-          )}
 
           {personalized && (
             <div className="personalization">
@@ -367,9 +362,13 @@ function App() {
     try {
       const saved = JSON.parse(localStorage.getItem("mbv-cart") || "[]");
       return Array.isArray(saved)
-        ? saved.map((item) => item.id === "premium"
-            ? { ...item, price: 60, value: 120, total: 60 + (item.personalized ? 10 : 0) }
-            : item)
+        ? saved.map((item) => {
+            const product = products.find((entry) => entry.id === item.id);
+            return product
+              ? { ...item, price: product.price, value: product.value,
+                  total: product.price + (item.personalized ? 10 : 0) }
+              : item;
+          })
         : [];
     } catch {
       return [];
@@ -410,7 +409,7 @@ function App() {
       <div className="site">
         <VaultFlashlight />
         <div className="announcement">
-          DOUBLE THE RETAIL VALUE. EVERY BOX. EVERY TIME.
+          GUARANTEED RETAIL VALUE. EVERY BOX. EVERY TIME.
         </div>
 
         <header className="header">
@@ -457,7 +456,7 @@ function App() {
 
                       <p>
                         Unpredictable surprises. Unbeatable value. Every mystery
-                        box contains merchandise worth at least twice its
+                        box contains merchandise worth more than its
                         original purchase price.
                       </p>
 
@@ -466,7 +465,7 @@ function App() {
                       </Link>
 
                       <div className="hero-benefits">
-                        <span>✓ Guaranteed 2X Retail Value</span>
+                        <span>✓ Guaranteed Retail Value</span>
                         <span>✓ Optional Personalization</span>
                         <span>✓ Monthly Giveaways</span>
                       </div>
@@ -525,7 +524,7 @@ function App() {
                         <h3>Unlock the Surprise</h3>
                         <p>
                           Receive your mystery box, discover what's inside, and
-                          enjoy at least double the retail value.
+                          enjoy more retail value than the price of your box.
                         </p>
                       </article>
                     </div>
@@ -635,7 +634,7 @@ function App() {
                                   {item.personalized
                                     ? `Personalized · ${item.gender} · ${item.age}`
                                     : item.totalMystery
-                                      ? "Thee Most Randomest!!"
+                                      ? "Chaos Mode · Extra-random assortment"
                                       : "Standard assortment"}
                                 </p>
 
@@ -704,9 +703,9 @@ function App() {
                       <details>
                         <summary>Is the retail value guaranteed?</summary>
                         <p>
-                          Yes. The $25 box contains at least $50 in retail
+                          Yes. The $25 box contains at least $40 in retail
                           merchandise value, and the $60 box contains at least
-                          $120 in retail merchandise value. Gold and Diamond
+                          $80 in retail merchandise value. Gold and Diamond
                           guarantee at least $200 and $500 respectively.
                           Any paid personalization fees are separate.
                         </p>
