@@ -22,7 +22,87 @@ const products = [
   },
 ];
 
-const money = (amount) => `$${amount.toFixed(2)}`;
+const money = (amount) => `${amount.toFixed(2)}`;
+
+const cashParticles = [
+  { x: -92, y: -67, spin: -38, delay: 0, coin: false },
+  { x: -69, y: -103, spin: 32, delay: 24, coin: true },
+  { x: -42, y: -128, spin: -45, delay: 12, coin: false },
+  { x: -15, y: -94, spin: 36, delay: 42, coin: false },
+  { x: 10, y: -139, spin: 55, delay: 0, coin: true },
+  { x: 36, y: -113, spin: -30, delay: 36, coin: false },
+  { x: 67, y: -96, spin: 42, delay: 8, coin: false },
+  { x: 94, y: -61, spin: -35, delay: 20, coin: false },
+  { x: 53, y: -55, spin: 80, delay: 48, coin: true },
+];
+
+let cashAudioContext;
+
+// A short, original mechanical click and metallic register chime.
+function playCashRegister() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    if (!cashAudioContext || cashAudioContext.state === "closed") {
+      cashAudioContext = new AudioContext();
+    }
+    const context = cashAudioContext;
+    if (context.state !== "running") {
+      context.resume().catch(() => {});
+    }
+    const start = context.currentTime + 0.01;
+
+    function tone(frequency, offset, duration, volume, type = "sine", endFrequency = frequency) {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const at = start + offset;
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, at);
+      oscillator.frequency.exponentialRampToValueAtTime(endFrequency, at + duration);
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(volume, at + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.onended = () => {
+        oscillator.disconnect();
+        gain.disconnect();
+      };
+      oscillator.start(at);
+      oscillator.stop(at + duration + 0.01);
+    }
+
+    tone(180, 0, 0.045, 0.055, "triangle", 75);
+    tone(420, 0.034, 0.045, 0.025, "triangle", 150);
+    tone(1568, 0.065, 0.24, 0.065);
+    tone(2352, 0.065, 0.16, 0.024);
+    tone(2093, 0.115, 0.32, 0.055);
+    tone(3139, 0.115, 0.19, 0.018);
+  } catch {
+    // Audio is optional; adding an item must still work without it.
+  }
+}
+
+function CashBurst() {
+  return (
+    <span className="cash-burst" aria-hidden="true">
+      {cashParticles.map((particle, index) => (
+        <span
+          key={index}
+          className={`cash-particle ${particle.coin ? "cash-coin" : "cash-bill"}`}
+          style={{
+            "--cash-x": `${particle.x}px`,
+            "--cash-y": `${particle.y}px`,
+            "--cash-spin": `${particle.spin}deg`,
+            "--cash-delay": `${particle.delay}ms`,
+          }}
+        >
+          $
+        </span>
+      ))}
+    </span>
+  );
+}
 
 function MysteryBox({ size = "standard" }) {
   return (
@@ -42,6 +122,13 @@ function ProductCard({ product, addToCart }) {
   const [personalized, setPersonalized] = useState(false);
   const [gender, setGender] = useState("");
   const [age, setAge] = useState("");
+  const [cashBurst, setCashBurst] = useState(null);
+
+  useEffect(() => {
+    if (cashBurst === null) return;
+    const timer = setTimeout(() => setCashBurst(null), 900);
+    return () => clearTimeout(timer);
+  }, [cashBurst]);
 
   const total = product.price + (personalized ? 10 : 0);
 
@@ -56,6 +143,9 @@ function ProductCard({ product, addToCart }) {
       total,
       cartId: crypto.randomUUID(),
     });
+
+    setCashBurst(crypto.randomUUID());
+    playCashRegister();
   }
 
   return (
@@ -126,9 +216,12 @@ function ProductCard({ product, addToCart }) {
             </div>
           )}
 
-          <button className="gold-button full-width" type="submit">
-            Add to Cart · {money(total)}
-          </button>
+          <div className="cart-celebration">
+            <button className="gold-button full-width" type="submit">
+              Add to Cart · {money(total)}
+            </button>
+            {cashBurst !== null && <CashBurst key={cashBurst} />}
+          </div>
         </form>
 
         <small className="final-sale">All sales are final.</small>
