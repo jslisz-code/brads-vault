@@ -36,92 +36,6 @@ const cashParticles = [
   { x: 53, y: -55, spin: 80, delay: 48, coin: true },
 ];
 
-let cashAudioContext;
-let coinDropBuffer;
-
-// Build an original sound of loose coins striking a hard surface,
-// bouncing, rattling against one another and finally settling.
-function createCoinDropBuffer(context) {
-  const rate = context.sampleRate;
-  const buffer = context.createBuffer(1, Math.ceil(rate * 0.78), rate);
-  const samples = buffer.getChannelData(0);
-
-  // Each coin has irregularly spaced, progressively softer impacts.
-  const impacts = [
-    [0.025, 0.85, 1.00], [0.052, 0.70, 1.18],
-    [0.083, 0.91, 0.79], [0.116, 0.58, 1.35],
-    [0.145, 0.74, 0.96], [0.178, 0.44, 1.18],
-    [0.214, 0.56, 0.79], [0.249, 0.37, 1.35],
-    [0.286, 0.46, 1.00], [0.329, 0.29, 0.96],
-    [0.365, 0.32, 1.18], [0.399, 0.24, 0.79],
-    [0.427, 0.19, 1.35], [0.451, 0.16, 1.00],
-    [0.473, 0.12, 0.96], [0.490, 0.09, 1.18],
-    [0.504, 0.07, 0.79], [0.515, 0.05, 1.00],
-  ];
-
-  for (const [offset, strength, size] of impacts) {
-    const first = Math.round(offset * rate);
-    const duration = Math.round(rate * 0.14);
-    const frequencies = [1190, 2730, 4190, 6370, 8120];
-    const amplitudes = [0.16, 0.25, 0.21, 0.12, 0.055];
-    const decays = [0.021, 0.026, 0.017, 0.009, 0.005];
-    const phases = frequencies.map(() => Math.random() * Math.PI * 2);
-    let lowNoise = 0;
-
-    for (let i = 0; i < duration && first + i < samples.length; i++) {
-      const t = i / rate;
-      const noise = Math.random() * 2 - 1;
-      lowNoise += (noise - lowNoise) * 0.23;
-
-      // A sharp, noisy contact transient plus a low floor knock.
-      const click = (noise - lowNoise) * 0.55 * Math.exp(-t / 0.0025);
-      const knock = Math.sin(2 * Math.PI * 210 * t) * 0.18 * Math.exp(-t / 0.007);
-      let metal = 0;
-      for (let m = 0; m < frequencies.length; m++) {
-        const frequency = frequencies[m] * size;
-        if (frequency >= rate / 2) continue;
-        metal += amplitudes[m]
-          * Math.sin(2 * Math.PI * frequency * t + phases[m])
-          * Math.exp(-t / decays[m]);
-      }
-
-      const attack = Math.min(1, t / 0.00045);
-      samples[first + i] += strength * attack * (click + knock + metal);
-    }
-  }
-
-  let peak = 0;
-  for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
-  if (peak > 0) {
-    const gain = 0.48 / peak;
-    for (let i = 0; i < samples.length; i++) samples[i] *= gain;
-  }
-  return buffer;
-}
-
-function playCoinDrop() {
-  try {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) return;
-    if (!cashAudioContext || cashAudioContext.state === "closed") {
-      cashAudioContext = new AudioContext();
-      coinDropBuffer = null;
-    }
-    const context = cashAudioContext;
-    if (context.state !== "running") {
-      context.resume().catch(() => {});
-    }
-    if (!coinDropBuffer) coinDropBuffer = createCoinDropBuffer(context);
-    const source = context.createBufferSource();
-    source.buffer = coinDropBuffer;
-    source.connect(context.destination);
-    source.onended = () => source.disconnect();
-    source.start();
-  } catch {
-    // Audio is optional; adding an item must still work without it.
-  }
-}
-
 function CashBurst() {
   return (
     <span className="cash-burst" aria-hidden="true">
@@ -184,7 +98,6 @@ function ProductCard({ product, addToCart }) {
     });
 
     setCashBurst(crypto.randomUUID());
-    playCoinDrop();
   }
 
   return (
