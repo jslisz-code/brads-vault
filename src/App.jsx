@@ -191,7 +191,18 @@ function ProductCard({ product, addToCart }) {
     <article className="product-card">
       <div className="value-tag">2X RETAIL VALUE</div>
 
-      <MysteryBox size={product.size} />
+      <div className="product-media">
+        <MysteryBox size={product.size} />
+        <img
+          className="product-photo"
+          src={`${import.meta.env.BASE_URL}images/vault-product.webp`}
+          alt="Mystery Box Vault packaging concept, showing a sealed box and an open box with gold tissue and wrapped surprises"
+          width={848}
+          height={565}
+          loading="lazy"
+          onError={(event) => { event.currentTarget.hidden = true; }}
+        />
+      </div>
 
       <div className="product-content">
         <h3>{product.name}</h3>
