@@ -1067,6 +1067,44 @@ input[type="checkbox"] {
   margin-bottom: 25px;
 }
 
+.exclusive-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  margin: -30px -20px 22px;
+  overflow: hidden;
+  background: #191919;
+  border-radius: 9px 9px 0 0;
+  border-bottom: 1px solid #49402a;
+}
+
+.exclusive-media .exclusive-gem {
+  margin: 0;
+}
+
+.exclusive-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.exclusive-photo[hidden] {
+  display: none;
+}
+
+.exclusive-image-note {
+  max-width: 1400px;
+  margin: 18px auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 .exclusive-card h2 {
   font-size: 23px;
 }
