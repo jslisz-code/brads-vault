@@ -91,8 +91,19 @@
   min-height: 650px;
   padding: 80px 8%;
   background:
-    linear-gradient(0deg, #101010 0%, rgba(16, 16, 16, 0.72) 12%, rgba(16, 16, 16, 0.08) 43%, transparent 100%),
-    linear-gradient(90deg, rgba(9, 9, 9, 0.72) 0%, rgba(9, 9, 9, 0.47) 46%, rgba(9, 9, 9, 0.27) 100%),
+    linear-gradient(
+      0deg,
+      #101010 0%,
+      rgba(16, 16, 16, 0.72) 12%,
+      rgba(16, 16, 16, 0.08) 43%,
+      transparent 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(9, 9, 9, 0.72) 0%,
+      rgba(9, 9, 9, 0.47) 46%,
+      rgba(9, 9, 9, 0.27) 100%
+    ),
     url("/images/vault-bg.webp") center center / cover no-repeat,
     linear-gradient(135deg, #101010, #191919);
   border-bottom: 1px solid var(--border);
@@ -844,7 +855,12 @@ input[type="checkbox"] {
     text-align: center;
     padding: 60px 6% 25px;
     background:
-      linear-gradient(0deg, #101010, rgba(9, 9, 9, 0.50) 25%, rgba(9, 9, 9, 0.66) 100%),
+      linear-gradient(
+        0deg,
+        #101010,
+        rgba(9, 9, 9, 0.5) 25%,
+        rgba(9, 9, 9, 0.66) 100%
+      ),
       url("/images/vault-bg.webp") center center / cover no-repeat,
       linear-gradient(135deg, #101010, #191919);
   }
@@ -927,7 +943,6 @@ input[type="checkbox"] {
   text-align: center;
 }
 
-
 /* JS SIGNATURE FOOTER */
 
 .footer-signature {
@@ -943,10 +958,8 @@ input[type="checkbox"] {
   height: auto;
   max-height: 92px;
   object-fit: contain;
-  filter: brightness(0) saturate(100%)
-    invert(76%) sepia(53%) saturate(611%)
-    hue-rotate(5deg) brightness(94%)
-    contrast(87%);
+  filter: brightness(0) saturate(100%) invert(76%) sepia(53%) saturate(611%)
+    hue-rotate(5deg) brightness(94%) contrast(87%);
 }
 
 .designer-copyright {
@@ -955,7 +968,6 @@ input[type="checkbox"] {
   letter-spacing: 0.5px;
   text-align: center;
 }
-
 
 /* CONTEST ELIGIBILITY */
 
@@ -988,7 +1000,6 @@ input[type="checkbox"] {
   margin: 20px 0;
 }
 
-
 /* EXCLUSIVE VAULT */
 
 .navigation .exclusive-nav {
@@ -1007,12 +1018,7 @@ input[type="checkbox"] {
   min-height: 80vh;
   padding: 80px 6%;
   background:
-    radial-gradient(
-      ellipse at top,
-      #d4af3712,
-      transparent 55%
-    ),
-    var(--obsidian);
+    radial-gradient(ellipse at top, #d4af3712, transparent 55%), var(--obsidian);
 }
 
 .exclusive-heading {
@@ -1071,12 +1077,13 @@ input[type="checkbox"] {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
   margin: -30px -20px 22px;
   overflow: hidden;
   background: #191919;
   border-radius: 9px 9px 0 0;
   border-bottom: 1px solid #49402a;
+  padding: 14px;
 }
 
 .exclusive-media .exclusive-gem {
@@ -1085,11 +1092,12 @@ input[type="checkbox"] {
 
 .exclusive-photo {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
   display: block;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 
 .exclusive-photo[hidden] {
@@ -1238,7 +1246,6 @@ input[type="checkbox"] {
   }
 }
 
-
 /* ADD TO CART: MINI CASH CELEBRATION */
 
 .cart-celebration {
@@ -1263,7 +1270,8 @@ input[type="checkbox"] {
   font-weight: 800;
   line-height: 1;
   opacity: 0;
-  animation: cash-pop 760ms cubic-bezier(0.15, 0.65, 0.35, 1) var(--cash-delay) both;
+  animation: cash-pop 760ms cubic-bezier(0.15, 0.65, 0.35, 1) var(--cash-delay)
+    both;
   will-change: transform, opacity;
 }
 
@@ -1275,7 +1283,9 @@ input[type="checkbox"] {
   background: #9fdfa6;
   border: 1px solid #478a58;
   border-radius: 2px;
-  box-shadow: inset 0 0 0 2px #c6efbd, 0 2px 5px #0005;
+  box-shadow:
+    inset 0 0 0 2px #c6efbd,
+    0 2px 5px #0005;
 }
 
 .cash-coin {
@@ -1286,7 +1296,9 @@ input[type="checkbox"] {
   background: #f4d36b;
   border: 1px solid #b58b28;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 2px #ffe39a, 0 2px 5px #0005;
+  box-shadow:
+    inset 0 0 0 2px #ffe39a,
+    0 2px 5px #0005;
 }
 
 @keyframes cash-pop {
@@ -1301,12 +1313,14 @@ input[type="checkbox"] {
 
   60% {
     opacity: 1;
-    transform: translate(var(--cash-x), var(--cash-y)) rotate(var(--cash-spin)) scale(1);
+    transform: translate(var(--cash-x), var(--cash-y)) rotate(var(--cash-spin))
+      scale(1);
   }
 
   100% {
     opacity: 0;
-    transform: translate(var(--cash-x), calc(var(--cash-y) + 28px)) rotate(calc(var(--cash-spin) + 25deg)) scale(0.65);
+    transform: translate(var(--cash-x), calc(var(--cash-y) + 28px))
+      rotate(calc(var(--cash-spin) + 25deg)) scale(0.65);
   }
 }
 
@@ -1315,7 +1329,6 @@ input[type="checkbox"] {
     display: none;
   }
 }
-
 
 /* VAULT FLASHLIGHT: CURSOR-FOLLOWING AMBIENT LIGHT */
 
@@ -1374,7 +1387,9 @@ input[type="checkbox"] {
   box-shadow: 0 0 0 14px rgba(212, 175, 55, 0.018);
 }
 
-@media (prefers-reduced-motion: reduce), (any-hover: none), (any-pointer: none) {
+@media (prefers-reduced-motion: reduce),
+  (any-hover: none),
+  (any-pointer: none) {
   .vault-flashlight {
     display: none;
   }
