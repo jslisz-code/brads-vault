@@ -8,6 +8,7 @@ const vaults = [
 
 export default function ExclusiveVault() {
   const [selectedVault, setSelectedVault] = useState(null)
+  const [totalMystery, setTotalMystery] = useState(false)
   const inquiryFormRef = useRef(null)
 
   function scrollToInquiry() {
@@ -116,6 +117,22 @@ export default function ExclusiveVault() {
             ${selectedVault.price.toLocaleString()}
           </p>
 
+          <label className="customize-option">
+            <input
+              type="checkbox"
+              name="totalMystery"
+              value="yes"
+              checked={totalMystery}
+              onChange={(event) => setTotalMystery(event.target.checked)}
+            />
+            <span>Total Mystery — completely random</span>
+            <strong>FREE</strong>
+          </label>
+
+          {totalMystery ? (
+            <p className="muted">No age, gender or theme preferences. Let the Vault surprise you with a completely random assortment.</p>
+          ) : (
+            <>
           <label htmlFor="exclusive-gender">
             Recipient's Gender
           </label>
@@ -174,6 +191,9 @@ export default function ExclusiveVault() {
             availability and confirmation.
           </small>
 
+            </>
+          )}
+
           <label htmlFor="exclusive-name">
             Full Name
           </label>
@@ -207,6 +227,13 @@ export default function ExclusiveVault() {
               </strong>
             </div>
 
+            {totalMystery ? (
+              <div>
+                <span>Assortment</span>
+                <strong>Total Mystery</strong>
+              </div>
+            ) : (
+              <>
             <div>
               <span>Gender Personalization</span>
               <strong>FREE</strong>
@@ -221,6 +248,9 @@ export default function ExclusiveVault() {
               <span>Theme Request</span>
               <strong>Included</strong>
             </div>
+
+              </>
+            )}
 
             <div className="exclusive-guarantee">
               <span>Guaranteed Minimum Retail Value</span>
