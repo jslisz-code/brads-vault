@@ -905,11 +905,6 @@ input[type="checkbox"] {
   text-align: center;
 }
 
-@media (max-width: 620px) {
-  .footer-signature img {
-    width: 102px;
-  }
-}
 
 /* CONTEST ELIGIBILITY */
 
@@ -946,10 +941,15 @@ input[type="checkbox"] {
 /* EXCLUSIVE VAULT */
 
 .navigation .exclusive-nav {
+  color: var(--platinum);
+  font-weight: 400;
+}
+
+.navigation .exclusive-nav.active {
   color: var(--gold);
   font-weight: 700;
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 4px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
 .exclusive-page {
@@ -1049,6 +1049,7 @@ input[type="checkbox"] {
 }
 
 .exclusive-form {
+  scroll-margin-top: 30px;
   display: grid;
   gap: 15px;
   max-width: 650px;
