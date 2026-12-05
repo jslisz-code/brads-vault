@@ -39,8 +39,6 @@ export default function ExclusiveVault() {
         <p>Greater mysteries. Extraordinary value.</p>
 
         <p>
-          Every Exclusive Vault contains at least twice
-          its purchase price in retail merchandise value.
           Complimentary age and gender personalization
           is included with every box.
         </p>
@@ -75,13 +73,7 @@ export default function ExclusiveVault() {
               ${vault.price.toLocaleString()}
             </div>
 
-            <p className="exclusive-value">
-              ${(vault.price * 2).toLocaleString()}+
-              Guaranteed Retail Value
-            </p>
-
             <ul className="exclusive-benefits">
-              <li>✓ Guaranteed 2X Retail Value</li>
               <li>✓ Free Gender Personalization</li>
               <li>✓ Free Age Personalization</li>
               <li>✓ Custom Theme Requests</li>
@@ -90,7 +82,6 @@ export default function ExclusiveVault() {
             <ChaosMode
               enabled={Boolean(chaosChoices[vault.price])}
               price={vault.price}
-              value={vault.price * 2}
               name={vault.name}
               onChange={(enabled) => setVaultChaos(vault.price, enabled)}
             />
@@ -134,7 +125,6 @@ export default function ExclusiveVault() {
           <ChaosMode
             enabled={totalMystery}
             price={selectedVault.price}
-            value={selectedVault.price * 2}
             name={selectedVault.name}
             onChange={(enabled) => setVaultChaos(selectedVault.price, enabled)}
           />
@@ -263,13 +253,6 @@ export default function ExclusiveVault() {
 
               </>
             )}
-
-            <div className="exclusive-guarantee">
-              <span>Guaranteed Minimum Retail Value</span>
-              <strong>
-                ${(selectedVault.price * 2).toLocaleString()}.00
-              </strong>
-            </div>
 
           </div>
 
