@@ -195,7 +195,7 @@ function ProductCard({ product, addToCart }) {
         <MysteryBox size={product.size} />
         <img
           className="product-photo"
-          src={`${import.meta.env.BASE_URL}images/vault-product.webp`}
+          src={`${import.meta.env.BASE_URL}images/${product.id === "premium" ? "vault-premium.webp" : "vault-product.webp"}`}
           alt="Mystery Box Vault packaging concept, showing a sealed box and an open box with gold tissue and wrapped surprises"
           width={848}
           height={565}
