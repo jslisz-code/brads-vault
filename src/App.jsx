@@ -160,6 +160,7 @@ function MysteryBox({ size = "standard" }) {
 
 function ProductCard({ product, addToCart }) {
   const [personalized, setPersonalized] = useState(false);
+  const [totalMystery, setTotalMystery] = useState(false);
   const [gender, setGender] = useState("");
   const [age, setAge] = useState("");
   const [cashBurst, setCashBurst] = useState(null);
@@ -178,6 +179,7 @@ function ProductCard({ product, addToCart }) {
     addToCart({
       ...product,
       personalized,
+      totalMystery,
       gender: personalized ? gender : null,
       age: personalized ? age : null,
       total,
@@ -218,8 +220,28 @@ function ProductCard({ product, addToCart }) {
           <label className="customize-option">
             <input
               type="checkbox"
+              checked={totalMystery}
+              onChange={(event) => {
+                setTotalMystery(event.target.checked);
+                if (event.target.checked) {
+                  setPersonalized(false);
+                  setGender("");
+                  setAge("");
+                }
+              }}
+            />
+            <span>Total Mystery — completely random</span>
+            <strong>FREE</strong>
+          </label>
+
+          <label className="customize-option">
+            <input
+              type="checkbox"
               checked={personalized}
-              onChange={(e) => setPersonalized(e.target.checked)}
+              onChange={(e) => {
+                setPersonalized(e.target.checked);
+                if (e.target.checked) setTotalMystery(false);
+              }}
             />
             <span>Personalize your box</span>
             <strong>+$10</strong>
@@ -604,7 +626,9 @@ function App() {
                                 <p>
                                   {item.personalized
                                     ? `Personalized · ${item.gender} · ${item.age}`
-                                    : "Standard assortment"}
+                                    : item.totalMystery
+                                      ? "Total Mystery · Completely random"
+                                      : "Standard assortment"}
                                 </p>
 
                                 <small>${item.value}+ retail value</small>
