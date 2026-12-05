@@ -1,0 +1,217 @@
+
+import { useState } from 'react'
+
+const vaults = [
+  { name: 'Gold Vault', price: 100 },
+  { name: 'Platinum Vault', price: 250 },
+  { name: 'Diamond Vault', price: 500 },
+  { name: 'Obsidian Vault', price: 1000 },
+]
+
+export default function ExclusiveVault() {
+  const [selectedVault, setSelectedVault] = useState(null)
+
+  return (
+    <section className="exclusive-page">
+
+      <div className="exclusive-heading">
+        <span className="eyebrow">BEYOND THE ORDINARY</span>
+
+        <h1>The Exclusive Vault</h1>
+
+        <p>Greater mysteries. Extraordinary value.</p>
+
+        <p>
+          Every Exclusive Vault contains at least twice
+          its purchase price in retail merchandise value.
+          Complimentary age and gender personalization
+          is included with every box.
+        </p>
+      </div>
+
+      <div className="exclusive-grid">
+        {vaults.map((vault) => (
+          <article
+            key={vault.price}
+            className={`exclusive-card ${
+              selectedVault?.price === vault.price
+                ? 'exclusive-selected'
+                : ''
+            }`}
+          >
+            <span className="exclusive-gem">◇</span>
+
+            <h2>{vault.name}</h2>
+
+            <div className="exclusive-price">
+              ${vault.price.toLocaleString()}
+            </div>
+
+            <p className="exclusive-value">
+              ${(vault.price * 2).toLocaleString()}+
+              Guaranteed Retail Value
+            </p>
+
+            <ul className="exclusive-benefits">
+              <li>✓ Guaranteed 2X Retail Value</li>
+              <li>✓ Free Gender Personalization</li>
+              <li>✓ Free Age Personalization</li>
+              <li>✓ Custom Theme Requests</li>
+            </ul>
+
+            <button
+              type="button"
+              className="gold-button full-width"
+              onClick={() => setSelectedVault(vault)}
+            >
+              {selectedVault?.price === vault.price
+                ? 'Selected'
+                : 'Inquire'}
+            </button>
+          </article>
+        ))}
+      </div>
+
+      {selectedVault && (
+        <form
+          className="exclusive-form"
+          onSubmit={(e) => e.preventDefault()}
+        >
+          <h2>Personalize Your Vault</h2>
+
+          <p className="exclusive-form-subtitle">
+            {selectedVault.name} ·
+            ${selectedVault.price.toLocaleString()}
+          </p>
+
+          <label htmlFor="exclusive-gender">
+            Recipient's Gender
+          </label>
+
+          <select id="exclusive-gender" name="gender">
+            <option value="">No preference</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+
+          <label htmlFor="exclusive-age">
+            Recipient's Age
+          </label>
+
+          <select id="exclusive-age" name="age">
+            <option value="">No preference</option>
+
+            {Array.from({ length: 100 }, (_, i) => (
+              <option key={i + 1} value={i + 1}>
+                {i + 1} {i === 0 ? 'year' : 'years'} old
+              </option>
+            ))}
+          </select>
+
+          <label htmlFor="exclusive-theme">
+            Specific Theme (Optional)
+          </label>
+
+          <input
+            id="exclusive-theme"
+            name="theme"
+            type="text"
+            placeholder="Sports, gaming, fashion, collectibles..."
+          />
+
+          <label htmlFor="exclusive-notes">
+            Additional Requests (Optional)
+          </label>
+
+          <textarea
+            id="exclusive-notes"
+            name="notes"
+            rows={4}
+            placeholder="Tell us more about your ideal mystery box..."
+          />
+
+          <small className="muted">
+            Theme requests are subject to merchandise
+            availability and confirmation.
+          </small>
+
+          <label htmlFor="exclusive-name">
+            Full Name
+          </label>
+
+          <input
+            id="exclusive-name"
+            name="name"
+            type="text"
+            placeholder="Your full name"
+            required
+          />
+
+          <label htmlFor="exclusive-email">
+            Email Address
+          </label>
+
+          <input
+            id="exclusive-email"
+            name="email"
+            type="email"
+            placeholder="Your email address"
+            required
+          />
+
+          <div className="exclusive-summary">
+
+            <div>
+              <span>Selected Vault</span>
+              <strong>
+                ${selectedVault.price.toLocaleString()}.00
+              </strong>
+            </div>
+
+            <div>
+              <span>Gender Personalization</span>
+              <strong>FREE</strong>
+            </div>
+
+            <div>
+              <span>Age Personalization</span>
+              <strong>FREE</strong>
+            </div>
+
+            <div>
+              <span>Theme Request</span>
+              <strong>Included</strong>
+            </div>
+
+            <div className="exclusive-guarantee">
+              <span>Guaranteed Minimum Retail Value</span>
+              <strong>
+                ${(selectedVault.price * 2).toLocaleString()}.00
+              </strong>
+            </div>
+
+          </div>
+
+          <button
+            className="gold-button full-width"
+            type="submit"
+            disabled
+          >
+            Submit Inquiry
+          </button>
+
+          <small className="muted">
+            Online inquiry submissions coming soon.
+          </small>
+
+          <small className="muted">
+            No payment required to inquire.
+            All completed sales are final.
+          </small>
+
+        </form>
+      )}
+
+    </section>
+  )
+}
