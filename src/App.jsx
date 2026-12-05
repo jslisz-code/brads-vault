@@ -463,7 +463,26 @@ function App() {
                       </div>
                     </div>
 
-                    <MysteryBox size="premium" />
+                    <div className="hero-mystery-box" role="img" aria-label="The Mystery Vault, an animated blend of the four mystery box designs">
+                      <div className="hero-mystery-images" aria-hidden="true">
+                        {["product", "premium", "gold", "diamond"].map((tier, index) => (
+                          <img
+                            key={tier}
+                            src={`${import.meta.env.BASE_URL}images/vault-${tier}.webp`}
+                            alt=""
+                            className={`hero-layer hero-layer-${index + 1}`}
+                          />
+                        ))}
+                      </div>
+                      <div className="hero-mystery-color" aria-hidden="true" />
+                      <div className="hero-mystery-darken" aria-hidden="true" />
+                      <div className="hero-mystery-shimmer" aria-hidden="true" />
+                      <div className="hero-mystery-text" aria-hidden="true">
+                        <span>THE</span>
+                        <strong>MYSTERY</strong>
+                        <span>VAULT</span>
+                      </div>
+                    </div>
                   </section>
 
                   <section className="section" id="shop">
