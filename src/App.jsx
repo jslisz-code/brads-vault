@@ -241,7 +241,7 @@ function ProductCard({ product, addToCart }) {
 
                 {[
                   { group: "Toddler", ages: "1-5" },
-                  { group: "Child", ages: "5-12" },
+                  { group: "Child", ages: "6-12" },
                   { group: "Teenager", ages: "13-19" },
                   { group: "Young Adult", ages: "20-29" },
                   { group: "Adult", ages: "30-59" },
@@ -650,7 +650,7 @@ function App() {
                         <summary>Can I personalize my mystery box?</summary>
                         <p>
                           Yes! For an additional $10, select the recipient's
-                          gender and age group: Toddler (ages 1-5), Child (ages 5-12),
+                          gender and age group: Toddler (ages 1-5), Child (ages 6-12),
                           Teenager (ages 13-19), Young Adult (ages 20-29),
                           Adult (ages 30-59), or Senior (ages 60+).
                         </p>
