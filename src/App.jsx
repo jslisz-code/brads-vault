@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import "./App.css";
-import { HashRouter, Routes, Route, NavLink, Link, useLocation } from "react-router-dom";
+import { HashRouter, Routes, Route, Navigate, Link, useLocation } from "react-router-dom";
 import ExclusiveVault from "./ExclusiveVault";
 
 const products = [
@@ -396,9 +396,9 @@ function App() {
             <Link to="/#home">Home</Link>
             <Link to="/#shop">Shop</Link>
 
-            <NavLink to="/exclusive-vault" className="exclusive-nav" end>
+            <Link to="/#exclusive-vault" className="exclusive-nav">
               Exclusive Vault
-            </NavLink>
+            </Link>
 
             <Link to="/#how-it-works">How It Works</Link>
             <Link to="/#contest">Monthly Contest</Link>
@@ -449,7 +449,7 @@ function App() {
                     <div className="section-heading">
                       <span className="eyebrow">CHOOSE YOUR SURPRISE</span>
                       <h2>Explore the Vault</h2>
-                      <p>Two boxes. Endless possibilities.</p>
+                      <p>Four boxes. Endless possibilities.</p>
                     </div>
 
                     <div className="product-grid">
@@ -463,6 +463,8 @@ function App() {
                     </div>
                   </section>
 
+                  <ExclusiveVault />
+
                   <section className="section how-it-works" id="how-it-works">
                     <div className="section-heading">
                       <span className="eyebrow">THREE SIMPLE STEPS</span>
@@ -474,7 +476,7 @@ function App() {
                         <span className="step-number">01</span>
                         <h3>Choose Your Box</h3>
                         <p>
-                          Select your $25 Standard or $50 Premium Mystery Box.
+                          Choose a $25 Standard, $50 Premium, $100 Gold or $250 Diamond Vault.
                         </p>
                       </article>
 
@@ -482,8 +484,9 @@ function App() {
                         <span className="step-number">02</span>
                         <h3>Make It Personal</h3>
                         <p>
-                          Customize your box by age and gender for an additional
-                          $10, or leave it a complete mystery.
+                          Customize by age and gender for $10 on Standard and Premium
+                          boxes, or enjoy complimentary personalization with Gold
+                          and Diamond.
                         </p>
                       </article>
 
@@ -671,15 +674,17 @@ function App() {
                         <p>
                           Yes. The $25 box contains at least $50 in retail
                           merchandise value, and the $50 box contains at least
-                          $100 in retail merchandise value. Personalization fees
-                          are separate.
+                          $100 in retail merchandise value. Gold and Diamond
+                          guarantee at least $200 and $500 respectively.
+                          Any paid personalization fees are separate.
                         </p>
                       </details>
 
                       <details>
                         <summary>Can I personalize my mystery box?</summary>
                         <p>
-                          Yes! For an additional $10, select the recipient's
+                          Yes! Personalization is $10 for Standard and Premium
+                          and included with Gold and Diamond. Select the recipient's
                           gender and age group: Toddler (ages 1-5), Child (ages 6-12),
                           Teenager (ages 13-19), Young Adult (ages 20-29),
                           Adult (ages 30-59), or Senior (ages 60+).
@@ -721,7 +726,7 @@ function App() {
               }
             />
 
-            <Route path="/exclusive-vault" element={<ExclusiveVault />} />
+            <Route path="/exclusive-vault" element={<Navigate to="/#exclusive-vault" replace />} />
           </Routes>
         </main>
 
@@ -733,7 +738,7 @@ function App() {
 
           <div className="footer-links">
             <Link to="/#shop">Shop</Link>
-            <Link to="/exclusive-vault">Exclusive Vault</Link>
+            <Link to="/#exclusive-vault">Exclusive Vault</Link>
             <Link to="/#contest">Contest</Link>
             <Link to="/#faq">FAQ & Returns Policy</Link>
           </div>
