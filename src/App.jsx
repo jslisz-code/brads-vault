@@ -15,8 +15,8 @@ const products = [
   {
     id: "premium",
     name: "Premium Mystery Box",
-    price: 50,
-    value: 100,
+    price: 60,
+    value: 120,
     description: "Bigger surprises. Greater value. The ultimate mystery.",
     size: "premium",
   },
@@ -366,7 +366,11 @@ function App() {
   const [cart, setCart] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("mbv-cart") || "[]");
-      return Array.isArray(saved) ? saved : [];
+      return Array.isArray(saved)
+        ? saved.map((item) => item.id === "premium"
+            ? { ...item, price: 60, value: 120, total: 60 + (item.personalized ? 10 : 0) }
+            : item)
+        : [];
     } catch {
       return [];
     }
@@ -502,7 +506,7 @@ function App() {
                         <span className="step-number">01</span>
                         <h3>Choose Your Box</h3>
                         <p>
-                          Choose a $25 Standard, $50 Premium, $100 Gold or $250 Diamond Vault.
+                          Choose a $25 Standard, $60 Premium, $100 Gold or $250 Diamond Vault.
                         </p>
                       </article>
 
@@ -701,8 +705,8 @@ function App() {
                         <summary>Is the retail value guaranteed?</summary>
                         <p>
                           Yes. The $25 box contains at least $50 in retail
-                          merchandise value, and the $50 box contains at least
-                          $100 in retail merchandise value. Gold and Diamond
+                          merchandise value, and the $60 box contains at least
+                          $120 in retail merchandise value. Gold and Diamond
                           guarantee at least $200 and $500 respectively.
                           Any paid personalization fees are separate.
                         </p>
