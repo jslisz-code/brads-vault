@@ -1242,3 +1242,260 @@ input[type="checkbox"] {
     display: none;
   }
 }
+
+
+/* EXCLUSIVE VAULT: ROTARY COMBINATION LOCK */
+
+.vault-lock {
+  min-width: 0;
+  padding: 24px 16px;
+  border: 1px solid #57503b;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at top, #303030, #141414 75%);
+  text-align: center;
+}
+
+.vault-lock-status {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+}
+
+.vault-lock-status > span:last-child {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.vault-lock-symbol {
+  width: 32px;
+  height: 32px;
+}
+
+.vault-lock-symbol svg {
+  width: 100%;
+  height: 100%;
+}
+
+.vault-lock-progress {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 20px auto 24px;
+}
+
+.vault-lock-progress span {
+  border: 1px solid #444;
+  padding: 9px 4px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.vault-lock-progress .current,
+.vault-lock-progress .confirmed {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: #d4af3710;
+}
+
+.safe-selector h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.safe-instructions {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.safe-dial-shell {
+  position: relative;
+  width: min(100%, 250px);
+  aspect-ratio: 1;
+  margin: 28px auto 12px;
+  padding: 8px;
+  border: 2px solid #666;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #555, #1a1a1a 50%, #474747);
+  box-shadow: 0 10px 22px #0009, inset 0 0 7px #000;
+}
+
+.safe-pointer {
+  position: absolute;
+  z-index: 3;
+  top: -10px;
+  left: 50%;
+  width: 16px;
+  height: 22px;
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: var(--gold);
+  pointer-events: none;
+}
+
+.safe-dial {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #8c7b49;
+  border-radius: 50%;
+  background: #151515;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.safe-dial:active {
+  cursor: grabbing;
+}
+
+.safe-dial-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -1deg, #b59a4a 0deg 1deg, transparent 1deg 6deg);
+  box-shadow: inset 0 0 12px #000;
+  transition: transform 240ms ease-out;
+  pointer-events: none;
+}
+
+.safe-dial-ring::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border: 1px solid #766334;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2c2c2c, #121212);
+}
+
+.safe-dial-number {
+  position: absolute;
+  inset: 10% 0 0;
+  height: 80%;
+  text-align: center;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transform: rotate(var(--mark-angle));
+}
+
+.safe-dial-center {
+  position: absolute;
+  inset: 25%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 50%;
+  border: 2px solid #8e7740;
+  background: radial-gradient(circle at 35% 30%, #4b4b4b, #252525 50%, #121212);
+  box-shadow: 0 3px 10px #000a, inset 0 1px 2px #ffffff30;
+  pointer-events: none;
+}
+
+.safe-dial-center small {
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.safe-dial-center strong {
+  color: var(--platinum);
+  font-size: clamp(12px, 2.8vw, 16px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.safe-dial-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.safe-dial-controls button,
+.vault-edit {
+  border: 1px solid #766334;
+  background: #242424;
+  color: var(--gold);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.safe-dial-controls button {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+}
+
+.safe-dial-controls button:hover,
+.vault-edit:hover {
+  border-color: var(--gold);
+  background: #34302a;
+}
+
+.safe-selector > .gold-button {
+  max-width: 290px;
+}
+
+.vault-edit {
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.vault-lock > .muted {
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+.vault-lock.vault-unlocked {
+  border-color: var(--gold);
+  animation: vault-unlock-glow 650ms ease-out;
+}
+
+.vault-combination {
+  color: var(--platinum);
+  font-size: 14px;
+}
+
+.vault-inquiry-details {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+  animation: vault-details-reveal 350ms ease-out;
+}
+
+.vault-inquiry-details[hidden] {
+  display: none;
+}
+
+.vault-inquiry-details > h3 {
+  color: var(--gold);
+  text-align: center;
+  padding-top: 12px;
+  scroll-margin-top: 30px;
+}
+
+.vault-inquiry-details > small {
+  text-align: center;
+}
+
+@keyframes vault-unlock-glow {
+  0% { box-shadow: 0 0 0 #d4af3700; }
+  45% { box-shadow: 0 0 30px #d4af3760; }
+  100% { box-shadow: 0 0 0 #d4af3700; }
+}
+
+@keyframes vault-details-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
