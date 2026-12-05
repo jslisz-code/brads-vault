@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import "./App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 import ExclusiveVault from "./ExclusiveVault";
 
 const products = [
@@ -226,9 +226,9 @@ function App() {
             <a href="/#home">Home</a>
             <a href="/#shop">Shop</a>
 
-            <a href="/exclusive-vault" className="exclusive-nav">
+            <NavLink to="/exclusive-vault" className="exclusive-nav" end>
               Exclusive Vault
-            </a>
+            </NavLink>
 
             <a href="/#how-it-works">How It Works</a>
             <a href="/#contest">Monthly Contest</a>
