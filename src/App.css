@@ -1394,3 +1394,62 @@ input[type="checkbox"] {
     display: none;
   }
 }
+
+/* CHAOS MODE */
+.chaos-mode {
+  background: #d4af370d;
+  border: 1px dashed #a78440;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.chaos-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: left;
+  color: #ffe1a0;
+  background: #342817;
+  border: 1px solid #b48d44;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.chaos-toggle strong {
+  border-left: 1px solid currentColor;
+  padding-left: 12px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.chaos-toggle.chaos-on {
+  background: #e7bd72;
+  color: #17120a;
+}
+
+.chaos-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.chaos-mode p,
+.product-content .chaos-mode p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 10px 0 0;
+}
+
+.exclusive-form .chaos-mode {
+  margin-bottom: 0;
+}
