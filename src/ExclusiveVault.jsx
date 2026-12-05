@@ -120,9 +120,16 @@ export default function ExclusiveVault() {
           <select id="exclusive-age" name="age">
             <option value="">No preference</option>
 
-            {['Toddler', 'Child', 'Teenager', 'Young Adult', 'Adult', 'Senior'].map((group) => (
+            {[
+              { group: 'Toddler', ages: '1-5' },
+              { group: 'Child', ages: '5-12' },
+              { group: 'Teenager', ages: '13-19' },
+              { group: 'Young Adult', ages: '20-29' },
+              { group: 'Adult', ages: '30-64' },
+              { group: 'Senior', ages: '65-100' },
+            ].map(({ group, ages }) => (
               <option key={group} value={group}>
-                {group}
+                Ages {ages}: {group}
               </option>
             ))}
           </select>
