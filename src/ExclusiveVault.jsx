@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 const vaults = [
   { name: 'Gold Vault', price: 100 },
@@ -10,6 +10,18 @@ const vaults = [
 
 export default function ExclusiveVault() {
   const [selectedVault, setSelectedVault] = useState(null)
+  const inquiryFormRef = useRef(null)
+
+  function scrollToInquiry() {
+    inquiryFormRef.current?.scrollIntoView({
+      behavior: 'auto',
+      block: 'start',
+    })
+  }
+
+  useEffect(() => {
+    if (selectedVault) scrollToInquiry()
+  }, [selectedVault])
 
   return (
     <section className="exclusive-page">
@@ -62,7 +74,13 @@ export default function ExclusiveVault() {
             <button
               type="button"
               className="gold-button full-width"
-              onClick={() => setSelectedVault(vault)}
+              onClick={() => {
+                if (selectedVault?.price === vault.price) {
+                  scrollToInquiry()
+                } else {
+                  setSelectedVault(vault)
+                }
+              }}
             >
               {selectedVault?.price === vault.price
                 ? 'Selected'
@@ -74,6 +92,7 @@ export default function ExclusiveVault() {
 
       {selectedVault && (
         <form
+          ref={inquiryFormRef}
           className="exclusive-form"
           onSubmit={(e) => e.preventDefault()}
         >
