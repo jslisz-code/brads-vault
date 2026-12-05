@@ -122,7 +122,7 @@ export default function ExclusiveVault() {
 
             {[
               { group: 'Toddler', ages: '1-5' },
-              { group: 'Child', ages: '5-12' },
+              { group: 'Child', ages: '6-12' },
               { group: 'Teenager', ages: '13-19' },
               { group: 'Young Adult', ages: '20-29' },
               { group: 'Adult', ages: '30-59' },
