@@ -100,7 +100,7 @@ function ProductCard({ product, addToCart }) {
                 <option value="Female">Female</option>
               </select>
 
-              <label htmlFor={`${product.id}-age`}>Recipient's Age</label>
+              <label htmlFor={`${product.id}-age`}>Recipient's Age Group</label>
 
               <select
                 id={`${product.id}-age`}
@@ -108,11 +108,11 @@ function ProductCard({ product, addToCart }) {
                 onChange={(e) => setAge(e.target.value)}
                 required
               >
-                <option value="">Select age</option>
+                <option value="">Select age group</option>
 
-                {Array.from({ length: 100 }, (_, i) => (
-                  <option key={i + 1} value={i + 1}>
-                    {i + 1} {i === 0 ? "year" : "years"} old
+                {["Child", "Teenager", "Young Adult", "Senior"].map((group) => (
+                  <option key={group} value={group}>
+                    {group}
                   </option>
                 ))}
               </select>
@@ -430,7 +430,7 @@ function App() {
 
                                 <p>
                                   {item.personalized
-                                    ? `Personalized · ${item.gender} · Age ${item.age}`
+                                    ? `Personalized · ${item.gender} · ${item.age}`
                                     : "Standard assortment"}
                                 </p>
 
@@ -510,7 +510,7 @@ function App() {
                         <summary>Can I personalize my mystery box?</summary>
                         <p>
                           Yes! For an additional $10, select the recipient's
-                          gender and age from 1 through 100.
+                          gender and age group: Child, Teenager, Young Adult, or Senior.
                         </p>
                       </details>
 
