@@ -186,6 +186,9 @@ export default function ExclusiveVault() {
 
           <label htmlFor="exclusive-notes">
             Additional Requests (Optional)
+            <small className="muted" style={{ display: 'block', fontWeight: 400, marginTop: '6px', lineHeight: 1.6 }}>
+              (This goes against company policy, so we cannot guarantee that your requests will be met... I might lose my job if I don't make this as random as f*****g possible lol)
+            </small>
           </label>
 
           <textarea
