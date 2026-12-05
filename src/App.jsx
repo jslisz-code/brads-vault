@@ -230,7 +230,7 @@ function ProductCard({ product, addToCart }) {
                 }
               }}
             />
-            <span>Random as fu**</span>
+            <span>Completely Random</span>
             <strong>FREE</strong>
           </label>
 
@@ -627,7 +627,7 @@ function App() {
                                   {item.personalized
                                     ? `Personalized · ${item.gender} · ${item.age}`
                                     : item.totalMystery
-                                      ? "Random as fu** · Completely random"
+                                      ? "Completely Random"
                                       : "Standard assortment"}
                                 </p>
 
