@@ -1,273 +1,156 @@
-
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import ChaosMode from './ChaosMode'
 
 const vaults = [
-  { name: 'Gold Vault', price: 100, image: 'vault-gold.webp' },
-  { name: 'Diamond Vault', price: 250, image: 'vault-diamond.webp' },
+  { id: 'gold', name: 'Gold Vault', price: 100, image: 'vault-gold.webp' },
+  { id: 'diamond', name: 'Diamond Vault', price: 250, image: 'vault-diamond.webp' },
 ]
 
-export default function ExclusiveVault() {
-  const [selectedVault, setSelectedVault] = useState(null)
-  const [chaosChoices, setChaosChoices] = useState({})
-  const totalMystery = Boolean(chaosChoices[selectedVault?.price])
+const ages = [
+  { group: 'Toddler', ages: '1-5' },
+  { group: 'Child', ages: '6-12' },
+  { group: 'Teenager', ages: '13-19' },
+  { group: 'Young Adult', ages: '20-29' },
+  { group: 'Adult', ages: '30-59' },
+  { group: 'Senior', ages: '60+' },
+]
 
-  function setVaultChaos(price, enabled) {
-    setChaosChoices(previous => ({ ...previous, [price]: enabled }))
-  }
-  const inquiryFormRef = useRef(null)
-
-  function scrollToInquiry() {
-    inquiryFormRef.current?.scrollIntoView({
-      behavior: 'auto',
-      block: 'start',
-    })
-  }
+function ExclusiveCard({ vault, addToCart, CashBurst }) {
+  const [totalMystery, setTotalMystery] = useState(false)
+  const [personalized, setPersonalized] = useState(false)
+  const [gender, setGender] = useState('')
+  const [age, setAge] = useState('')
+  const [theme, setTheme] = useState('')
+  const [notes, setNotes] = useState('')
+  const [cashBurst, setCashBurst] = useState(null)
 
   useEffect(() => {
-    if (selectedVault) scrollToInquiry()
-  }, [selectedVault])
+    if (cashBurst === null) return
+    const timer = setTimeout(() => setCashBurst(null), 900)
+    return () => clearTimeout(timer)
+  }, [cashBurst])
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    const includePreferences = personalized && !totalMystery
+    addToCart({
+      ...vault,
+      personalized: Boolean(includePreferences && (gender || age || theme.trim() || notes.trim())),
+      totalMystery,
+      gender: includePreferences ? gender || null : null,
+      age: includePreferences ? age || null : null,
+      theme: includePreferences ? theme.trim() : '',
+      notes: includePreferences ? notes.trim() : '',
+      total: vault.price,
+      cartId: crypto.randomUUID(),
+    })
+    setCashBurst(crypto.randomUUID())
+  }
 
   return (
-    <section className="exclusive-page" id="exclusive-vault">
+    <article className="exclusive-card">
+      <div className="exclusive-media">
+        <span className="exclusive-gem" aria-hidden="true">◇</span>
+        <img
+          className="exclusive-photo"
+          src={`${import.meta.env.BASE_URL}images/${vault.image}`}
+          alt={`${vault.name} illustrative packaging concept`}
+          width={1200}
+          height={800}
+          loading="lazy"
+          onError={(event) => { event.currentTarget.hidden = true }}
+        />
+      </div>
 
+      <h3>{vault.name}</h3>
+      <div className="exclusive-price">${vault.price.toLocaleString()}</div>
+      <ul className="exclusive-benefits">
+        <li>✓ Free Gender Personalization</li>
+        <li>✓ Free Age Personalization</li>
+        <li>✓ Custom Theme Requests</li>
+      </ul>
+
+      <form className="exclusive-cart-form" onSubmit={handleSubmit}>
+        <ChaosMode
+          enabled={totalMystery}
+          price={vault.price}
+          name={vault.name}
+          onChange={(enabled) => {
+            setTotalMystery(enabled)
+            if (enabled) {
+              setPersonalized(false)
+              setGender('')
+              setAge('')
+              setTheme('')
+              setNotes('')
+            }
+          }}
+        />
+
+        <label className="customize-option">
+          <input
+            type="checkbox"
+            checked={personalized}
+            onChange={(event) => {
+              setPersonalized(event.target.checked)
+              if (event.target.checked) setTotalMystery(false)
+            }}
+          />
+          <span>Personalize your box</span>
+          <strong>FREE</strong>
+        </label>
+
+        {personalized && (
+          <div className="personalization exclusive-personalization">
+            <label htmlFor={`${vault.id}-gender`}>Recipient's Gender</label>
+            <select id={`${vault.id}-gender`} value={gender} onChange={(event) => setGender(event.target.value)}>
+              <option value="">No preference</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <label htmlFor={`${vault.id}-age`}>Recipient's Age Group</label>
+            <select id={`${vault.id}-age`} value={age} onChange={(event) => setAge(event.target.value)}>
+              <option value="">No preference</option>
+              {ages.map(({ group, ages }) => (
+                <option key={group} value={group}>Ages {ages}: {group}</option>
+              ))}
+            </select>
+            <label htmlFor={`${vault.id}-theme`}>Specific Theme (Optional)</label>
+            <input id={`${vault.id}-theme`} type="text" value={theme} onChange={(event) => setTheme(event.target.value)} placeholder="Sports, gaming, fashion, collectibles..." />
+            <label htmlFor={`${vault.id}-notes`}>Additional Requests (Optional)</label>
+            <textarea id={`${vault.id}-notes`} rows={4} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Tell us more about your ideal mystery box..." />
+          </div>
+        )}
+
+        <div className="cart-celebration">
+          <button type="submit" className="gold-button full-width">
+            Add to Cart · {vault.price.toFixed(2)}
+          </button>
+          {cashBurst !== null && <CashBurst key={cashBurst} />}
+        </div>
+      </form>
+      <small className="final-sale">All sales are final.</small>
+    </article>
+  )
+}
+
+export default function ExclusiveVault({ addToCart, CashBurst }) {
+  return (
+    <section className="exclusive-page" id="exclusive-vault">
       <div className="exclusive-heading">
         <span className="eyebrow">BEYOND THE ORDINARY</span>
-
         <h2>The Exclusive Vault</h2>
-
         <p>Greater mysteries. Extraordinary value.</p>
-
-        <p>
-          Complimentary age and gender personalization
-          is included with every box.
-        </p>
+        <p>Complimentary age and gender personalization is included with every box.</p>
       </div>
-
       <div className="exclusive-grid">
         {vaults.map((vault) => (
-          <article
-            key={vault.price}
-            className={`exclusive-card ${
-              selectedVault?.price === vault.price
-                ? 'exclusive-selected'
-                : ''
-            }`}
-          >
-            <div className="exclusive-media">
-              <span className="exclusive-gem" aria-hidden="true">◇</span>
-              <img
-                className="exclusive-photo"
-                src={`${import.meta.env.BASE_URL}images/${vault.image}`}
-                alt={`${vault.name} illustrative packaging concept`}
-                width={1200}
-                height={800}
-                loading="lazy"
-                onError={(event) => { event.currentTarget.hidden = true }}
-              />
-            </div>
-
-            <h3>{vault.name}</h3>
-
-            <div className="exclusive-price">
-              ${vault.price.toLocaleString()}
-            </div>
-
-            <ul className="exclusive-benefits">
-              <li>✓ Free Gender Personalization</li>
-              <li>✓ Free Age Personalization</li>
-              <li>✓ Custom Theme Requests</li>
-            </ul>
-
-            <ChaosMode
-              enabled={Boolean(chaosChoices[vault.price])}
-              price={vault.price}
-              name={vault.name}
-              onChange={(enabled) => setVaultChaos(vault.price, enabled)}
-            />
-
-            <button
-              type="button"
-              className="gold-button full-width"
-              onClick={() => {
-                if (selectedVault?.price === vault.price) {
-                  scrollToInquiry()
-                } else {
-                  setSelectedVault(vault)
-                }
-              }}
-            >
-              {selectedVault?.price === vault.price
-                ? 'Selected'
-                : 'Inquire'}
-            </button>
-          </article>
+          <ExclusiveCard key={vault.id} vault={vault} addToCart={addToCart} CashBurst={CashBurst} />
         ))}
       </div>
-
       <p className="exclusive-image-note">
         Images are illustrative packaging concepts. Actual packaging and mystery contents may vary.
       </p>
-
-      {selectedVault && (
-        <form
-          ref={inquiryFormRef}
-          className="exclusive-form"
-          onSubmit={(e) => e.preventDefault()}
-        >
-          <h2>Personalize Your Vault</h2>
-
-          <p className="exclusive-form-subtitle">
-            {selectedVault.name} ·
-            ${selectedVault.price.toLocaleString()}
-          </p>
-
-          <ChaosMode
-            enabled={totalMystery}
-            price={selectedVault.price}
-            name={selectedVault.name}
-            onChange={(enabled) => setVaultChaos(selectedVault.price, enabled)}
-          />
-          <input type="hidden" name="totalMystery" value={totalMystery ? "yes" : "no"} />
-
-          {totalMystery ? null : (
-            <>
-          <label htmlFor="exclusive-gender">
-            Recipient's Gender
-          </label>
-
-          <select id="exclusive-gender" name="gender">
-            <option value="">No preference</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-          </select>
-
-          <label htmlFor="exclusive-age">
-            Recipient's Age Group
-          </label>
-
-          <select id="exclusive-age" name="age">
-            <option value="">No preference</option>
-
-            {[
-              { group: 'Toddler', ages: '1-5' },
-              { group: 'Child', ages: '6-12' },
-              { group: 'Teenager', ages: '13-19' },
-              { group: 'Young Adult', ages: '20-29' },
-              { group: 'Adult', ages: '30-59' },
-              { group: 'Senior', ages: '60+' },
-            ].map(({ group, ages }) => (
-              <option key={group} value={group}>
-                Ages {ages}: {group}
-              </option>
-            ))}
-          </select>
-
-          <label htmlFor="exclusive-theme">
-            Specific Theme (Optional)
-          </label>
-
-          <input
-            id="exclusive-theme"
-            name="theme"
-            type="text"
-            placeholder="Sports, gaming, fashion, collectibles..."
-          />
-
-          <label htmlFor="exclusive-notes">
-            Additional Requests (Optional)
-          </label>
-
-          <textarea
-            id="exclusive-notes"
-            name="notes"
-            rows={4}
-            placeholder="Tell us more about your ideal mystery box..."
-          />
-
-            </>
-          )}
-
-          <label htmlFor="exclusive-name">
-            Full Name
-          </label>
-
-          <input
-            id="exclusive-name"
-            name="name"
-            type="text"
-            placeholder="Your full name"
-            required
-          />
-
-          <label htmlFor="exclusive-email">
-            Email Address
-          </label>
-
-          <input
-            id="exclusive-email"
-            name="email"
-            type="email"
-            placeholder="Your email address"
-            required
-          />
-
-          <div className="exclusive-summary">
-
-            <div>
-              <span>Selected Vault</span>
-              <strong>
-                ${selectedVault.price.toLocaleString()}.00
-              </strong>
-            </div>
-
-            {totalMystery ? (
-              <div>
-                <span>Assortment</span>
-                <strong>Chaos Mode</strong>
-              </div>
-            ) : (
-              <>
-            <div>
-              <span>Gender Personalization</span>
-              <strong>FREE</strong>
-            </div>
-
-            <div>
-              <span>Age Personalization</span>
-              <strong>FREE</strong>
-            </div>
-
-            <div>
-              <span>Theme Request</span>
-              <strong>Included</strong>
-            </div>
-
-              </>
-            )}
-
-          </div>
-
-          <button
-            className="gold-button full-width"
-            type="submit"
-            disabled
-          >
-            Submit Inquiry
-          </button>
-
-          <small className="muted">
-            Online inquiry submissions coming soon.
-          </small>
-
-          <small className="muted">
-            No payment required to inquire.
-            All completed sales are final.
-          </small>
-
-        </form>
-      )}
-
     </section>
   )
 }
