@@ -1420,3 +1420,25 @@ input[type="checkbox"] {
 .exclusive-form .chaos-mode {
   margin-bottom: 0;
 }
+
+/* Exclusive Vault direct cart controls */
+.exclusive-cart-form {
+  margin-top: auto;
+}
+.exclusive-personalization {
+  text-align: left;
+}
+.exclusive-personalization input,
+.exclusive-personalization textarea {
+  width: 100%;
+  padding: 12px;
+  background: var(--gunmetal);
+  color: var(--platinum);
+  border: 1px solid #484848;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 14px;
+}
+.exclusive-personalization textarea {
+  resize: vertical;
+}
