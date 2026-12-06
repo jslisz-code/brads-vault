@@ -482,7 +482,7 @@ function App() {
                     </div>
                   </section>
 
-                  <ExclusiveVault />
+                  <ExclusiveVault addToCart={addToCart} CashBurst={CashBurst} />
 
                   <section className="section how-it-works" id="how-it-works">
                     <div className="section-heading">
@@ -622,11 +622,14 @@ function App() {
 
                                 <p>
                                   {item.personalized
-                                    ? `Personalized · ${item.gender} · ${item.age}`
+                                    ? ["Personalized", item.gender, item.age].filter(Boolean).join(" · ")
                                     : item.totalMystery
                                       ? "Chaos Mode · Extra-random assortment"
                                       : "Standard assortment"}
                                 </p>
+
+                                {item.theme && <p>Theme: {item.theme}</p>}
+                                {item.notes && <p>Additional requests: {item.notes}</p>}
 
                                 <button
                                   className="remove-button"
