@@ -21,6 +21,12 @@ const products = [
   },
 ];
 
+const exclusiveProducts = [
+  { id: "gold", name: "Gold Vault", price: 100, description: "An exclusive assortment of mystery merchandise.", size: "premium", image: "vault-gold.webp" },
+  { id: "diamond", name: "Diamond Vault", price: 250, description: "Our highest-tier mystery assortment.", size: "premium", image: "vault-diamond.webp" },
+];
+const allProducts = [...products, ...exclusiveProducts];
+
 const money = (amount) => `${amount.toFixed(2)}`;
 
 const cashParticles = [
@@ -194,7 +200,7 @@ function ProductCard({ product, addToCart }) {
         <MysteryBox size={product.size} />
         <img
           className="product-photo"
-          src={`${import.meta.env.BASE_URL}images/${product.id === "premium" ? "vault-premium.webp" : "vault-product.webp"}`}
+          src={`${import.meta.env.BASE_URL}images/${product.image || (product.id === "premium" ? "vault-premium.webp" : "vault-product.webp")}`}
           alt="Mystery Box Vault packaging concept, showing a sealed box and an open box with gold tissue and wrapped surprises"
           width={848}
           height={565}
@@ -354,7 +360,7 @@ function App() {
       const saved = JSON.parse(localStorage.getItem("mbv-cart") || "[]");
       return Array.isArray(saved)
         ? saved.map((item) => {
-            const product = products.find((entry) => entry.id === item.id);
+            const product = allProducts.find((entry) => entry.id === item.id);
             const updated = { ...item };
             delete updated.value;
             return product
@@ -482,7 +488,7 @@ function App() {
                     </div>
                   </section>
 
-                  <ExclusiveVault addToCart={addToCart} CashBurst={CashBurst} />
+                  <ExclusiveVault products={exclusiveProducts} ProductCard={ProductCard} addToCart={addToCart} />
 
                   <section className="section how-it-works" id="how-it-works">
                     <div className="section-heading">
@@ -503,9 +509,7 @@ function App() {
                         <span className="step-number">02</span>
                         <h3>Make It Personal</h3>
                         <p>
-                          Customize by age and gender for $10 on Standard and Premium
-                          boxes, or enjoy complimentary personalization with Gold
-                          and Diamond.
+                          Customize any mystery box by age and gender for an additional $10.
                         </p>
                       </article>
 
@@ -694,8 +698,7 @@ function App() {
                       <details>
                         <summary>Can I personalize my mystery box?</summary>
                         <p>
-                          Yes! Personalization is $10 for Standard and Premium
-                          and included with Gold and Diamond. Select the recipient's
+                          Yes! Personalization is $10 for any mystery box. Select the recipient's
                           gender and age group: Toddler (ages 1-5), Child (ages 6-12),
                           Teenager (ages 13-19), Young Adult (ages 20-29),
                           Adult (ages 30-59), or Senior (ages 60+).
