@@ -462,12 +462,6 @@ function App() {
                         <span>✓ Monthly Giveaways</span>
                       </div>
                     </div>
-
-                    <div className="hero-plain-box" role="img" aria-label="The Mystery Vault box">
-                      <div className="hero-plain-package">
-                        <span>THE MYSTERY VAULT</span>
-                      </div>
-                    </div>
                   </section>
 
                   <section className="section" id="shop">
